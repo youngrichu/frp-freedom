@@ -4,8 +4,11 @@ from src.ai.ai_engine import DeviceProfile
 from src.bypass.bypass_manager import BypassManager
 from src.bypass.system_exploits import SystemExploitManager
 from src.bypass.types import BypassMethod
-from src.core.device_manager import DeviceInfo, describe_connection_capabilities
-from src.gui.device_selection import DeviceSelectionFrame
+from src.core.device_manager import (
+    DeviceInfo,
+    describe_connection_capabilities,
+    format_capability_summary,
+)
 
 
 class FakeConfig:
@@ -117,7 +120,7 @@ def test_capability_summary_labels_transport_facts_as_transport_not_methods():
         make_device(), hardware_methods_enabled=True
     )
 
-    text = DeviceSelectionFrame.format_capability_summary(capabilities)
+    text = format_capability_summary(capabilities)
 
     assert "ADB Transport: Available" in text
     assert "Fastboot Transport: Not Available" in text
