@@ -79,6 +79,35 @@ def describe_connection_capabilities(device: DeviceInfo, hardware_methods_enable
     }
 
 
+def format_capability_summary(capabilities: Dict[str, object]) -> str:
+    """Render connection capabilities from canonical transport facts.
+
+    Pure, GUI-free rendering so the summary can be produced and tested
+    without importing tkinter.
+    """
+    hardware_status = (
+        "Enabled"
+        if capabilities.get("hardware_methods_enabled")
+        else "Disabled"
+    )
+    ai_status = (
+        "Available"
+        if capabilities.get("ai_metadata_sufficient")
+        else "Diagnostic only"
+    )
+    interface_status = str(
+        capabilities.get("interface_access", "limited")
+    ).title()
+
+    return "\n".join([
+        f"ADB Transport: {'Available' if capabilities.get('adb_available') else 'Not Available'}",
+        f"Fastboot Transport: {'Available' if capabilities.get('fastboot_available') else 'Not Available'}",
+        f"Hardware Methods Configuration: {hardware_status}",
+        f"Interface Access: {interface_status}",
+        f"AI Analysis: {ai_status}",
+    ])
+
+
 class DeviceManager:
     """Manages device detection and communication"""
     

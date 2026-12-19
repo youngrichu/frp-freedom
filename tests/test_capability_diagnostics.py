@@ -4,7 +4,6 @@ from src.bypass.bypass_manager import BypassManager
 from src.bypass.types import BypassMethod
 from src.core import device_manager as device_manager_module
 from src.core.device_manager import DeviceInfo
-from src.gui.device_selection import DeviceSelectionFrame
 
 
 class FakeConfig:
@@ -49,7 +48,7 @@ def evaluate_method_capability(manager, *args, **kwargs):
 
 
 def format_capability_summary(capabilities):
-    function = getattr(DeviceSelectionFrame, "format_capability_summary", None)
+    function = getattr(device_manager_module, "format_capability_summary", None)
     assert function is not None, "format_capability_summary is not implemented"
     return function(capabilities)
 

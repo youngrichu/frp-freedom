@@ -10,7 +10,12 @@ import threading
 import logging
 from typing import List, Callable, Optional
 
-from ..core.device_manager import DeviceManager, DeviceInfo, describe_connection_capabilities
+from ..core.device_manager import (
+    DeviceManager,
+    DeviceInfo,
+    describe_connection_capabilities,
+    format_capability_summary,
+)
 from ..core.samsung_adb_enabler import SamsungADBEnabler
 
 class DeviceSelectionFrame(ttk.Frame):
@@ -354,28 +359,12 @@ Device Connection Guide
     
     @staticmethod
     def format_capability_summary(capabilities) -> str:
-        """Render connection capabilities from canonical transport facts."""
-        hardware_status = (
-            "Enabled"
-            if capabilities.get("hardware_methods_enabled")
-            else "Disabled"
-        )
-        ai_status = (
-            "Available"
-            if capabilities.get("ai_metadata_sufficient")
-            else "Diagnostic only"
-        )
-        interface_status = str(
-            capabilities.get("interface_access", "limited")
-        ).title()
+        """Render connection capabilities from canonical transport facts.
 
-        return "\n".join([
-            f"ADB Transport: {'Available' if capabilities.get('adb_available') else 'Not Available'}",
-            f"Fastboot Transport: {'Available' if capabilities.get('fastboot_available') else 'Not Available'}",
-            f"Hardware Methods Configuration: {hardware_status}",
-            f"Interface Access: {interface_status}",
-            f"AI Analysis: {ai_status}",
-        ])
+        Delegates to the GUI-free implementation in ``core.device_manager``
+        so the rendering logic can be tested without tkinter.
+        """
+        return format_capability_summary(capabilities)
 
     def update_device_details(self, device: Optional[DeviceInfo]):
         """Update the device details tab"""
